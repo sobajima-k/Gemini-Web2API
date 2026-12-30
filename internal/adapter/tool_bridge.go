@@ -214,7 +214,7 @@ func searchLocation(raw json.RawMessage) string {
 	}
 	text := strings.Join(slices.DeleteFunc([]string{location.City, location.Region, location.Country}, func(part string) bool { return part == "" }), ", ")
 	if location.Timezone != "" {
-		text = strings.TrimSpace(text + "（时区 " + location.Timezone + "）")
+		text = strings.TrimSpace(text + " (timezone " + location.Timezone + ")")
 	}
 	return text
 }

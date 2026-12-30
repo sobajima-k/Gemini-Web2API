@@ -439,12 +439,12 @@ func labelToolCalls(labels map[string]string, calls []toolCallRef) {
 }
 
 // failedResult 是执行失败且没有输出的工具结果写入提示词的内容
-const failedResult = "（执行失败，没有输出）"
+const failedResult = "(execution failed, no output)"
 
 // writeResultBlock 把一次工具结果写入提示词，结果原文放在代码块中，空结果写为没有输出
 func writeResultBlock(builder *strings.Builder, name string, content string) {
 	if strings.TrimSpace(content) == "" {
-		content = "（执行完成，没有输出）"
+		content = "(execution completed, no output)"
 	}
 	startBlock(builder)
 	fmt.Fprintf(builder, "[Result:%s]\n%s[/Result]\n", name, fenced(content))

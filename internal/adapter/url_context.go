@@ -154,19 +154,19 @@ func pagePrompt(pages []fetchedPage) (string, []gemini.FileData) {
 	}
 	var builder strings.Builder
 	var files []gemini.FileData
-	builder.WriteString("服务已读取用户给出的网页地址，读取结果如下：")
+	builder.WriteString("The service fetched the URLs provided by the user. Results:")
 	for _, page := range pages {
 		switch {
 		case page.Err != nil:
-			fmt.Fprintf(&builder, "\n[Page:%s]\n读取失败：%s\n[/Page]", page.URL, page.Err)
+			fmt.Fprintf(&builder, "\n[Page:%s]\nFetch failed: %s\n[/Page]", page.URL, page.Err)
 		case page.File != nil:
-			fmt.Fprintf(&builder, "\n[Page:%s]\n内容为附件 %s\n[/Page]", page.URL, page.File.FileName)
+			fmt.Fprintf(&builder, "\n[Page:%s]\nContent attached as %s\n[/Page]", page.URL, page.File.FileName)
 			files = append(files, *page.File)
 		default:
 			fence := strings.Repeat("`", max(3, longestBacktickRun(page.Text)+1))
 			fmt.Fprintf(&builder, "\n[Page:%s]\n", page.URL)
 			if page.Title != "" {
-				fmt.Fprintf(&builder, "标题：%s\n", page.Title)
+				fmt.Fprintf(&builder, "Title: %s\n", page.Title)
 			}
 			fmt.Fprintf(&builder, "%s\n%s\n%s\n[/Page]", fence, page.Text, fence)
 		}

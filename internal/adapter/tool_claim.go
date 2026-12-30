@@ -55,5 +55,5 @@ func (b ToolBridge) toolCorrection() string {
 	for _, definition := range b.Definitions {
 		names = append(names, definition.Name)
 	}
-	return fmt.Sprintf("上一次回答声称工具调用次数已用尽或无法使用工具，这不成立，该回答已作废：可用工具由客户端在用户的环境中执行，调用没有次数限制，官网内置工具的次数提示不适用于它们。可用工具：%s。助手现在按工具协议写出完成任务需要的调用。", strings.Join(names, "、"))
+	return fmt.Sprintf("The previous response claimed that tool call quota was exhausted or that tools cannot be used. That claim is invalid and the previous response has been discarded: the available tools are executed client-side in the user's environment with no call limit, and built-in tool quota notices do not apply to them. Available tools: %s. Now output the tool calls needed to complete the task following the Tool Protocol.", strings.Join(names, ", "))
 }
